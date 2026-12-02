@@ -8,6 +8,9 @@ on:
     branches:
       - main
 
+env:
+  RUSTFLAGS: -Dwarnings
+
 jobs:
   code-check:
     runs-on: ubuntu-latest
@@ -26,8 +29,6 @@ jobs:
         run: cargo fmt -- --check
   test:
     runs-on: ubuntu-latest
-    env:
-      RUSTFLAGS: -Dwarnings
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -54,3 +55,11 @@ jobs:
       
       - run: cd wasm-transferable && cargo docs-rs
       - run: cd wasm-transferable-macro && cargo docs-rs
+  minimal:
+    name: Minimal versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@nightly
+      - run: cargo generate-lockfile -Z minimal-versions
+      - run: cargo check --locked -p wasm-transferable
