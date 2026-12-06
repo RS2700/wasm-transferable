@@ -40,7 +40,7 @@ jobs:
         with:
           version: latest
 
-      - run: cd wasm-transferable && wasm-pack test --chrome --headless
+      - run: cd wasm-transferable && wasm-pack test --chrome --headless --all-features
   doc:
     runs-on: ubuntu-latest
     env:
