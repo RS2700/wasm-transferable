@@ -54,7 +54,7 @@ fn test_empty_struct() {
     let _: EmptyStruct = wasm_transferable::deserialize::<_, Error>(serialize_result.data).unwrap();
 }
 
-#[wasm_bindgen_test]
+#[test]
 fn test_derive_ui() {
     trybuild::TestCases::new().compile_fail("tests/derive/ui/*.rs");
 }
