@@ -37,26 +37,24 @@ fn test_derive() {
         vec: vec![39, 84, 38, 93, 40, 9],
     };
 
-    let serialize_result = wasm_transferable::serialize::<_, Infallible>(value.clone())
-        .unwrap_or_else(|x| match x {});
+    let serialize_result =
+        wasm_transferable::serialize::<_, Infallible>(value.clone()).unwrap_or_else(|x| match x {});
 
-    let deserialized = wasm_transferable::deserialize::<TestStruct, Error>(serialize_result.data)
-        .unwrap();
+    let deserialized =
+        wasm_transferable::deserialize::<TestStruct, Error>(serialize_result.data).unwrap();
 
     assert_eq!(value, deserialized);
 }
 
 #[wasm_bindgen_test]
 fn test_empty_struct() {
-    let serialize_result = wasm_transferable::serialize::<_, Infallible>(EmptyStruct)
-        .unwrap_or_else(|x| match x {});
+    let serialize_result =
+        wasm_transferable::serialize::<_, Infallible>(EmptyStruct).unwrap_or_else(|x| match x {});
 
-    let _: EmptyStruct = wasm_transferable::deserialize::<_, Error>(serialize_result.data)
-        .unwrap();
+    let _: EmptyStruct = wasm_transferable::deserialize::<_, Error>(serialize_result.data).unwrap();
 }
 
 #[wasm_bindgen_test]
 fn test_derive_ui() {
-    trybuild::TestCases::new()
-        .compile_fail("tests/derive/ui/*.rs");
+    trybuild::TestCases::new().compile_fail("tests/derive/ui/*.rs");
 }
