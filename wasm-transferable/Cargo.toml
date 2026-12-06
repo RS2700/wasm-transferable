@@ -23,6 +23,7 @@ wasm-transferable-macro = { workspace = true, optional = true }
 web-sys = { version = "0.3", optional = true }
 
 [dev-dependencies]
+trybuild = "1.0.126"
 wasm-bindgen-test = "0.3.80"
 
 [features]
