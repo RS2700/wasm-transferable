@@ -39,6 +39,7 @@ pub fn expand(ser_impl: SerializeImpl) -> TokenStream {
 fn expand_expr(body: ImplementingTypeBody) -> TokenStream {
     match body {
         ImplementingTypeBody::Enum(variant_list) => expand_expr_match(variant_list),
+        ImplementingTypeBody::Struct(Items::Unit) => TokenStream::new(),
         ImplementingTypeBody::Struct(items) => {
             let (items_expr, item_idents) = super::expand_items(items);
             let ops = expand_ops(item_idents);
