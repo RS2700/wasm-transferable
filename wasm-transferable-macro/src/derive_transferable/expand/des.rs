@@ -1,10 +1,21 @@
 use proc_macro2::TokenStream;
 use quote::quote;
 use syn::Ident;
+use thiserror::Error;
 
 use crate::{assets, derive_transferable::transformed_ast::*};
 
+#[derive(Debug, Error)]
+enum Error {
+    #[error("`#[derive(Transferable)]` cannot implement deserialization for empty enums")]
+    EmptyEnum,
+}
+
 pub fn expand(des_impl: DeserializeImpl) -> TokenStream {
+    expand_impl(des_impl).unwrap_or_else(syn::Error::into_compile_error)
+}
+
+fn expand_impl(des_impl: DeserializeImpl) -> syn::Result<TokenStream> {
     let deserialize_trait_path = assets::crate_root::deserialize_trait_path();
     let deserializer_path = assets::crate_root::deserializer_path();
     let result_path = assets::result_path();
@@ -21,9 +32,9 @@ pub fn expand(des_impl: DeserializeImpl) -> TokenStream {
         body,
     } = implementing_type;
 
-    let expr = expand_expr(body);
+    let expr = expand_expr(body).map_err(|err| syn::Error::new(type_ident.span(), err))?;
 
-    quote! {
+    Ok(quote! {
         impl<#error_type_param_ident, #(#generic_params),*> #deserialize_trait_path<#error_type_param_ident> for #type_ident<#(#generic_params),*>
         #where_clause
         {
@@ -33,26 +44,26 @@ pub fn expand(des_impl: DeserializeImpl) -> TokenStream {
                 #result_path::Ok(x)
             }
         }
-    }
+    })
 }
 
-fn expand_expr(body: ImplementingTypeBody) -> TokenStream {
+fn expand_expr(body: ImplementingTypeBody) -> Result<TokenStream, Error> {
     match body {
         ImplementingTypeBody::Enum(variant_list) => expand_expr_match(variant_list),
         ImplementingTypeBody::Struct(items) => {
             let (items_expr, item_idents) = super::expand_items(items);
             let ops = expand_ops(item_idents);
 
-            quote! {
+            Ok(quote! {
                 #ops
 
                 Self #items_expr
-            }
+            })
         }
     }
 }
 
-fn expand_expr_match(variant_list: VariantList) -> TokenStream {
+fn expand_expr_match(variant_list: VariantList) -> Result<TokenStream, Error> {
     let deserialize_error_path = assets::crate_root::deserialize_error_path();
 
     let VariantList {
@@ -60,15 +71,19 @@ fn expand_expr_match(variant_list: VariantList) -> TokenStream {
         variants,
     } = variant_list;
 
+    if variants.is_empty() {
+        return Err(Error::EmptyEnum);
+    }
+
     let match_arm = variants.into_iter().map(expand_match_arm);
 
-    quote! {
+    Ok(quote! {
         match des.fixed_binary::<#index_bytes>()? {
             #(#match_arm),*
 
             _ => return Err(#deserialize_error_path::Format.into())
         }
-    }
+    })
 }
 
 fn expand_match_arm(variant: Variant) -> TokenStream {
