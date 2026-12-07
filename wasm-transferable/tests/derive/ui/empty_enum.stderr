@@ -1,3 +1,9 @@
+error: `#[derive(Transferable)]` cannot implement deserialization for empty enums
+ --> tests/derive/ui/empty_enum.rs:5:6
+  |
+5 | enum EmptyEnum {}
+  |      ^^^^^^^^^
+
 warning: unreachable expression
  --> tests/derive/ui/empty_enum.rs:3:10
   |
@@ -8,36 +14,4 @@ warning: unreachable expression
   |          any code following this expression is unreachable
   |
   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
-  = note: this warning originates in the derive macro `Transferable` (in Nightly builds, run with -Z macro-backtrace for more info)
-
-error[E0277]: `?` couldn't convert the error to `__DeserializeError`
- --> tests/derive/ui/empty_enum.rs:3:21
-  |
-3 | #[derive(Transferable)]
-  |          -----------^
-  |          |          |
-  |          |          the trait `From<DeserializeError>` is not implemented for `__DeserializeError`
-  |          this can't be annotated with `?` because it has type `Result<_, DeserializeError>`
-  |
-  = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
-  = note: this error originates in the derive macro `Transferable` (in Nightly builds, run with -Z macro-backtrace for more info)
-
-error[E0277]: the trait bound `__DeserializeError: From<DeserializeError>` is not satisfied
- --> tests/derive/ui/empty_enum.rs:3:10
-  |
-3 | #[derive(Transferable)]
-  |          ^^^^^^^^^^^^ the trait `From<DeserializeError>` is not implemented for `__DeserializeError`
-  |
-  = note: required for `DeserializeError` to implement `Into<__DeserializeError>`
-  = note: this error originates in the derive macro `Transferable` (in Nightly builds, run with -Z macro-backtrace for more info)
-
-warning: unreachable expression
- --> tests/derive/ui/empty_enum.rs:3:10
-  |
-3 | #[derive(Transferable)]
-  |          ^^^^^^^^^^^^
-  |          |
-  |          unreachable expression
-  |          any code following this `match` expression is unreachable, as all arms diverge
-  |
   = note: this warning originates in the derive macro `Transferable` (in Nightly builds, run with -Z macro-backtrace for more info)
