@@ -8,7 +8,7 @@ use crate::{assets, derive_transferable::transformed_ast::*};
 #[derive(Debug, Error)]
 enum Error {
     #[error("`#[derive(Transferable)]` cannot implement deserialization for empty enums")]
-    EmptyEnum
+    EmptyEnum,
 }
 
 pub fn expand(des_impl: DeserializeImpl) -> TokenStream {
@@ -32,8 +32,7 @@ fn expand_impl(des_impl: DeserializeImpl) -> syn::Result<TokenStream> {
         body,
     } = implementing_type;
 
-    let expr = expand_expr(body)
-        .map_err(|err| syn::Error::new(type_ident.span(), err))?;
+    let expr = expand_expr(body).map_err(|err| syn::Error::new(type_ident.span(), err))?;
 
     Ok(quote! {
         impl<#error_type_param_ident, #(#generic_params),*> #deserialize_trait_path<#error_type_param_ident> for #type_ident<#(#generic_params),*>
