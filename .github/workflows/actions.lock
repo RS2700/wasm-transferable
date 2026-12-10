@@ -4,17 +4,22 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
+        - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
         - 'actions/checkout@v7.0.1'
         - 'dtolnay/install@cargo-docs-rs'
-        - 'dtolnay/rust-toolchain@nightly'
-        - 'dtolnay/rust-toolchain@stable'
         - 'jetli/wasm-pack-action@v0.4.0'
-        - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/publish.yml':
+        - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
         - 'actions/checkout@v7.0.1'
-        - 'dtolnay/rust-toolchain@stable'
         - 'rust-lang/crates-io-auth-action@v1.0.6'
 dependencies:
+    'actions-rust-lang/setup-rust-toolchain@v2.0.1':
+        ref: 'v2.0.1'
+        commit: 'sha1-a188e68d0fd2bd36ad51dccb2b07ba6e75105f30'
+        owner_id: 103899579
+        repo_id: 482610590
+        uses:
+            - 'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0'
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -25,16 +30,6 @@ dependencies:
         commit: 'sha1-982daea0f5d846abc3c83e01a6a1d73c040047c1'
         owner_id: 1940490
         repo_id: 414770575
-    'dtolnay/rust-toolchain@nightly':
-        ref: 'nightly'
-        commit: 'sha1-6a52aad76a94a5fbc50d567bb5be24419801c1fb'
-        owner_id: 1940490
-        repo_id: 260749683
-    'dtolnay/rust-toolchain@stable':
-        ref: 'stable'
-        commit: 'sha1-39008827e6b4319a349e9a42dfc90579dd25f1ca'
-        owner_id: 1940490
-        repo_id: 260749683
     'jetli/wasm-pack-action@v0.4.0':
         ref: 'v0.4.0'
         commit: 'sha1-0d096b08b4e5a7de8c28de67e11e945404e9eefa'
@@ -45,7 +40,7 @@ dependencies:
         commit: 'sha1-3268eb413133e2960fa4ae0e963ca76380c54cd9'
         owner_id: 5430905
         repo_id: 1008931044
-    'swatinem/rust-cache@v2.9.3':
+    'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0':
         ref: 'v2.9.3'
         commit: 'sha1-d1527c8f67ef9af357290475d4af4b0fab8f12e0'
         owner_id: 580492
