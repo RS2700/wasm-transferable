@@ -32,7 +32,7 @@ jobs:
       - uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
       - uses: jetli/wasm-pack-action@v0.4.0
         with:
-          version: latest
+          version: v0.15.1
 
       - run: cd wasm-transferable && cargo test test_derive_ui --all-features
       - run: cd wasm-transferable && wasm-pack test --chrome --headless --all-features
