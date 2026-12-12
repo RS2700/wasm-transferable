@@ -46,7 +46,8 @@ jobs:
         with:
           toolchain: nightly
           target: wasm32-unknown-unknown # Specify wasm target for nightly toolchain
-      - uses: dtolnay/install@cargo-docs-rs
+      - name: Install cargo-docs-rs
+        run: cargo install --git https://github.com/syphar/cargo-docs-rs.git --rev 9859937a8454699f8891167a7881c989678f40bf --locked
       
       - run: cd wasm-transferable && cargo docs-rs
       - run: cd wasm-transferable-macro && cargo docs-rs
