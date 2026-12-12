@@ -35,7 +35,7 @@ jobs:
           version: v0.15.1
 
       - run: cd wasm-transferable && cargo test test_derive_ui --all-features
-      - run: cd wasm-transferable && wasm-pack test --chrome --headless --all-features
+      - run: cd wasm-transferable && wasm-pack test --chrome --headless -- --all-features
   doc:
     runs-on: ubuntu-latest
     env:
