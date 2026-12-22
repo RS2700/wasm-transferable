@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.2.1](https://github.com/RS2700/wasm-transferable/compare/wasm-transferable-macro-v0.2.0...wasm-transferable-macro-v0.2.1) - 2026-12-12
+## [0.2.1](https://github.com/RS2700/wasm-transferable/compare/v0.2.0...v0.2.1) - 2026-12-12
 
 ### Fixed
 
 - Add derive macro errors for empty enums deserialization
 - Do not generate expr for empty struct serialization
+- Downgrade dependency versions
+
+### Other
+
+- Implement tests for derive
+- Add core logic tests
