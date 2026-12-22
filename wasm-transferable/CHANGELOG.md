@@ -11,12 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- *(wasm-transferable-macro)* Add derive macro errors for empty enums deserialization
 - Downgrade dependency versions
 
 ### Other
 
-- Change test_derive_ui to normal test
-- Run rustfmt
 - Implement tests for derive
-- Add core logic test.
+- Add core logic tests

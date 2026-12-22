@@ -11,9 +11,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- *(wasm-transferable-macro)* Add derive macro errors for empty enums deserialization
+- Add derive macro errors for empty enums deserialization
 - Do not generate expr for empty struct serialization
-
-### Other
-
-- Run rustfmt
