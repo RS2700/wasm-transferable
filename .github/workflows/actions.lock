@@ -4,18 +4,17 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
-        - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+        - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
         - 'actions/checkout@v7.0.1'
-        - 'dtolnay/install@cargo-docs-rs'
         - 'jetli/wasm-pack-action@v0.4.0'
     '.github/workflows/release-plz.yml':
-        - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+        - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
         - 'actions/checkout@v7.0.1'
         - 'release-plz/action@v0.5.149'
 dependencies:
-    'actions-rust-lang/setup-rust-toolchain@v2.0.1':
-        ref: 'v2.0.1'
-        commit: 'sha1-a188e68d0fd2bd36ad51dccb2b07ba6e75105f30'
+    'actions-rust-lang/setup-rust-toolchain@v2.0.2':
+        ref: 'v2.0.2'
+        commit: 'sha1-3f76200202540b8520e0c156f4476e06c333d410'
         owner_id: 103899579
         repo_id: 482610590
         uses:
@@ -30,11 +29,6 @@ dependencies:
         commit: 'sha1-4d49f1d1ac88532b821c23d8f99c7ead3753d536'
         owner_id: 110581826
         repo_id: 321270638
-    'dtolnay/install@cargo-docs-rs':
-        ref: 'cargo-docs-rs'
-        commit: 'sha1-982daea0f5d846abc3c83e01a6a1d73c040047c1'
-        owner_id: 1940490
-        repo_id: 414770575
     'jetli/wasm-pack-action@v0.4.0':
         ref: 'v0.4.0'
         commit: 'sha1-0d096b08b4e5a7de8c28de67e11e945404e9eefa'
